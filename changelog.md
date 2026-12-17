@@ -1,5 +1,15 @@
 # Change log
 
+## [[1.2.9]](https://github.com/lightspeeddevelopment/lsx-give-payfast-gateway/releases/tag/1.2.9) - 2026-12-17
+
+### Security
+- Updated `composer/installers` to 2.4.0 to address a path traversal advisory (GHSA-cq4x-wmwc-7frq).
+- Updated the GitHub Actions pins and fixed the PHP syntax workflow, which failed because its phplint action no longer resolved.
+
+### Changed
+- Updated PHPUnit to 13.5.4.
+- Removed the obsolete cancel workflow; superseded runs are now cancelled by the `concurrency` setting.
+
 ## [[1.2.8]](https://github.com/lightspeeddevelopment/lsx-give-payfast-gateway/releases/tag/1.2.8) - 2023-08-09
 
 ### Security
