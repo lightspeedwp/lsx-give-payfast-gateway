@@ -6,14 +6,22 @@ on:
   pull_request:
     branches: [ master ]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout code
-      uses: actions/checkout@61b9e3751b92087fd0b06925ba6dd6314e06f089 # master
-    - name: Checking PHP syntax error
-      uses: overtrue/phplint@master
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        path: .
-        options: --exclude=*.log
+        persist-credentials: false
+    - name: Checking PHP syntax error
+      run: |
+        find . -name '*.php' -not -path './vendor/*' -not -path './.git/*' -print0 \
+          | xargs -0 -r -n1 php -l

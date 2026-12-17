@@ -2,7 +2,7 @@
 Tags: lsx, payment gateway, payfast, givewp, donations
 Requires at least: 5.3
 Tested up to: 6.3
-Stable tag: 1.2.8
+Stable tag: 1.2.9
 Contributors: feedmymedia
 License: GPL3+
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
